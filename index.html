@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal &amp; Sip</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#141414;--paper:#f1ebe0;--card:#f8f4ec;--rose:#c9848d;--rose2:#e7b9bf;--olive:#7d7445;--gold:#c49a5a;--muted:#6f6650}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Cairo',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.1}
+h2{font-family:'Amiri',serif;font-size:clamp(32px,4.4vw,50px)}
+.en{font-family:'Playfair Display',serif;font-style:italic;color:var(--muted);direction:ltr;display:inline-block}
+.script{font-family:'Great Vibes',cursive;font-weight:400;direction:ltr}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.stripes{height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,#f7f5f0 14px 28px)}
+.dark{background:var(--ink);color:#f3ede2}.dark .en{color:#c9b98f}
+nav{position:sticky;top:0;z-index:20;background:var(--ink);color:#f3ede2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(5vw,16px)}
+nav .script{font-size:30px;color:#f3ede2;text-decoration:none;line-height:1}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{color:#e6dcc8;text-decoration:none;padding:10px 12px;border-radius:99px;white-space:nowrap;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{background:#2a2a2a;outline:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(86vh,760px)}
+.hero .txt{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative}
+.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(64px,9vw,128px);direction:ltr;text-align:right;line-height:.95}
+.hero h1 span{font-family:'Playfair Display',serif;font-style:italic;font-size:.6em}
+.hero p{font-family:'Amiri',serif;font-size:clamp(18px,1.6vw,21px);max-width:30em;margin:0}
+.hero .meta{font-size:14px;color:var(--muted)}
+.lsprig{width:min(320px,80%);height:auto;margin-inline-start:auto}
+.stage{position:relative;background:radial-gradient(ellipse at 50% 40%,#3a2c20 0,#141414 70%);min-height:420px}
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c3d:active{cursor:grabbing}
+.hint{position:absolute;bottom:14px;inset-inline:0;text-align:center;color:#e6dcc8;font-size:14px;pointer-events:none}
+.hint b{background:#141414cc;padding:6px 14px;border-radius:99px;font-weight:600}
+.views3d{position:absolute;top:14px;inset-inline-end:14px;display:flex;gap:6px;flex-wrap:wrap}
+.views3d button{font:600 14px 'Cairo';background:#f3ede2;color:var(--ink);border:0;border-radius:99px;padding:10px 14px;min-height:44px;cursor:pointer}
+.views3d button[aria-pressed=true]{background:#141414;color:#f3ede2;box-shadow:inset 0 0 0 2px #f3ede2}
+.views3d button:focus-visible{outline:3px solid var(--gold)}
+#load3d{position:absolute;inset:0;display:grid;place-items:center;color:#e6dcc8;font-size:15px}
+/* brand */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:2px solid currentColor;padding-bottom:10px;margin-bottom:clamp(24px,3vw,40px)}
+.brandgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+.logo{background:var(--card);border:2px solid var(--ink);padding:clamp(24px,4vw,48px);display:grid;place-items:center;text-align:center;gap:6px}
+.logo .script{font-size:clamp(60px,8vw,104px);line-height:1}
+.logo .script span{font-family:'Playfair Display',serif;font-style:italic;font-size:.6em}
+.logo small{font-family:'Playfair Display',serif;letter-spacing:.3em;font-size:13px;direction:ltr}
+.logo .ar{font-family:'Amiri',serif;font-size:20px}
+.ssprig{width:220px;height:auto;margin-bottom:-14px}
+.idea{display:flex;flex-direction:column;gap:18px}
+.idea p{font-family:'Amiri',serif;font-size:19px;margin:0}
+.pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pal div{border:2px solid var(--ink);background:var(--card)}
+.pal i{display:block;height:64px}
+.pal span{display:block;padding:6px 10px;font-size:14px;line-height:1.35}
+.pal code{font-size:13px;color:var(--muted);direction:ltr;display:block}
+.type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.type div{border:2px solid var(--ink);padding:12px;background:var(--card)}
+.type b{display:block;font-size:30px;line-height:1.2}
+.type span{font-size:13px;color:var(--muted)}
+.mocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(24px,3vw,40px)}
+.mock{background:#e6dccb;border:2px solid var(--ink);display:flex;flex-direction:column;margin:0}
+.mock svg{width:64%;height:auto;margin:28px auto 22px}
+.mock figcaption{margin-top:auto;background:var(--ink);color:#f3ede2;text-align:center;padding:8px;font-size:15px}
+.menu{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);background:var(--ink);color:#f3ede2;padding:clamp(20px,3.5vw,44px);border:6px double #f3ede2;outline:2px solid var(--ink)}
+.menu h3{font-family:'Amiri',serif;font-size:28px;border-bottom:1px solid #f3ede255;padding-bottom:6px;margin-bottom:8px}
+.menu h3 .en{font-size:16px;margin-inline-start:8px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dotted #f3ede233;font-size:16px}
+.menu li em{font-style:normal;color:#f3ede2;white-space:nowrap}
+.menu .note{grid-column:1/-1;font-size:13px;color:#bfb49c;margin:0}
+/* compare */
+.cmp{position:relative;max-width:820px;margin-inline:auto;aspect-ratio:3/4;border:4px solid var(--ink);overflow:hidden;background:#000}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#f3ede2;box-shadow:0 0 0 1px #141414;pointer-events:none}
+.cmp .tag{position:absolute;top:12px;background:#141414d9;color:#f3ede2;padding:4px 12px;border-radius:99px;font-size:14px}
+.cmp .tl{left:12px}.cmp .tr{right:12px}
+.cmpctl{max-width:820px;margin:14px auto 0;display:flex;gap:12px;align-items:center}
+.cmpctl input{flex:1;accent-color:#141414;height:44px}
+.cmpctl label{font-size:15px;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,18px);margin-top:clamp(24px,3vw,40px)}
+.three figure,.gal figure{margin:0}
+.three img{aspect-ratio:3/4;object-fit:cover;border:3px solid var(--ink);width:100%}
+figcaption{font-family:'Amiri',serif;font-size:17px;margin-top:6px}
+/* process */
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.track article{flex:0 0 min(78%,340px);scroll-snap-align:start;background:#1f1f1f;border:2px solid #f3ede2}
+.track img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.track div{padding:14px 16px}
+.track h3{font-family:'Amiri',serif;font-size:24px;display:flex;gap:10px;align-items:baseline}
+.track h3 span{font-family:'Playfair Display',serif;color:#f3ede2;font-size:28px}
+.track p{margin:6px 0 0;color:#e6dcc8;font-size:15.5px}
+.tbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.tbtn button{width:48px;height:48px;border-radius:50%;border:2px solid #f3ede2;background:none;color:#f3ede2;font-size:20px;cursor:pointer}
+.tbtn button:focus-visible{outline:3px solid var(--gold)}
+.mats{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.mats span{border:1px solid #f3ede288;border-radius:99px;padding:6px 14px;font-size:15px}
+/* gallery */
+.gal{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.5vw,18px);perspective:900px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid var(--ink);transition:transform .35s ease}
+.gal figure:first-child img{aspect-ratio:auto;height:100%}
+footer{background:var(--ink);color:#f3ede2;text-align:center}
+footer .script{font-size:clamp(48px,6vw,80px);line-height:1}
+footer dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1000px;margin:28px auto 0;text-align:center}
+footer dt{color:#c9b98f;font-size:14px}footer dd{margin:4px 0 0;font-family:'Amiri',serif;font-size:19px;line-height:1.5}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{min-height:62vh}.brandgrid{grid-template-columns:1fr}footer dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mocks,.three{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:1/-1}.pal,.type{grid-template-columns:1fr 1fr}nav .links a{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gal img{transition:none}}
+</style></head>
+<body>
+<nav><a class="script" href="#top">Petal &amp; Sip</a>
+<div class="links"><a href="#model">المجسّم 3D</a><a href="#brand">الهوية</a><a href="#idea">من الفكرة للتنفيذ</a><a href="#process">مراحل التنفيذ</a><a href="#gallery">الصور</a></div></nav>
+
+<header class="hero" id="top">
+ <div class="txt">
+  <svg class="lsprig" style="" viewBox="-10 -20 190 60"><g><path d="M0.0,0.0 L4.2,2.3 L8.5,4.6 L12.8,6.7 L17.0,8.7 L21.2,10.5 L25.5,12.1 L29.7,13.4 L34.0,14.5 L38.2,15.3 L42.5,15.8 L46.8,16.2 L51.0,16.3 L55.2,16.2 L59.5,16.0 L63.8,15.7 L68.0,15.3 L72.2,15.0 L76.5,14.6 L80.8,14.3 L85.0,14.1 L89.2,13.9 L93.5,13.9 L97.7,13.9 L102.0,14.0 L106.2,14.2 L110.5,14.4 L114.8,14.5 L119.0,14.6 L123.2,14.6 L127.5,14.5 L131.8,14.2 L136.0,13.8 L140.2,13.0 L144.5,12.1 L148.8,10.9 L153.0,9.4 L157.2,7.8 L161.5,5.9 L165.8,3.8 L170.0,1.6" stroke="#6f6a3e" stroke-width="1.1" fill="none"/><ellipse cx="8.5" cy="4.6" rx="5.0" ry="1.8" fill="#7d7445" transform="rotate(165 8.5 4.6) translate(-5.0,0)"/><ellipse cx="17.0" cy="8.7" rx="6.1" ry="2.2" fill="#a39a62" transform="rotate(7 17.0 8.7) translate(6.1,0)"/><ellipse cx="25.5" cy="12.1" rx="7.2" ry="2.6" fill="#8f8650" transform="rotate(158 25.5 12.1) translate(-7.2,0)"/><circle cx="22.7" cy="18.7" r="1" fill="#b9a66a"/><circle cx="22.9" cy="16.6" r="1" fill="#b9a66a"/><circle cx="25.0" cy="21.0" r="1" fill="#b9a66a"/><circle cx="23.2" cy="17.4" r="1" fill="#b9a66a"/><circle cx="26.3" cy="21.8" r="1" fill="#b9a66a"/><ellipse cx="34.0" cy="14.5" rx="5.7" ry="2.1" fill="#8f8650" transform="rotate(22 34.0 14.5) translate(5.7,0)"/><ellipse cx="42.5" cy="15.8" rx="7.1" ry="2.6" fill="#a39a62" transform="rotate(174 42.5 15.8) translate(-7.1,0)"/><ellipse cx="51.0" cy="16.3" rx="6.1" ry="2.2" fill="#a39a62" transform="rotate(18 51.0 16.3) translate(6.1,0)"/><circle cx="51.4" cy="8.2" r="1" fill="#b9a66a"/><circle cx="48.6" cy="8.8" r="1" fill="#b9a66a"/><circle cx="49.1" cy="11.7" r="1" fill="#b9a66a"/><circle cx="52.3" cy="8.9" r="1" fill="#b9a66a"/><circle cx="51.7" cy="9.3" r="1" fill="#b9a66a"/><ellipse cx="59.5" cy="16.0" rx="6.8" ry="2.5" fill="#6b6a40" transform="rotate(159 59.5 16.0) translate(-6.8,0)"/><ellipse cx="68.0" cy="15.3" rx="5.9" ry="2.1" fill="#a39a62" transform="rotate(23 68.0 15.3) translate(5.9,0)"/><ellipse cx="76.5" cy="14.6" rx="5.0" ry="1.8" fill="#8f8650" transform="rotate(168 76.5 14.6) translate(-5.0,0)"/><circle cx="74.0" cy="20.4" r="1" fill="#b9a66a"/><circle cx="76.5" cy="20.7" r="1" fill="#b9a66a"/><circle cx="76.2" cy="22.3" r="1" fill="#b9a66a"/><circle cx="73.9" cy="21.7" r="1" fill="#b9a66a"/><circle cx="74.5" cy="20.7" r="1" fill="#b9a66a"/><ellipse cx="85.0" cy="14.1" rx="5.8" ry="2.1" fill="#7d7445" transform="rotate(33 85.0 14.1) translate(5.8,0)"/><ellipse cx="93.5" cy="13.9" rx="6.2" ry="2.3" fill="#a39a62" transform="rotate(152 93.5 13.9) translate(-6.2,0)"/><ellipse cx="102.0" cy="14.0" rx="5.6" ry="2.0" fill="#6b6a40" transform="rotate(15 102.0 14.0) translate(5.6,0)"/><circle cx="102.5" cy="7.3" r="1" fill="#b9a66a"/><circle cx="104.0" cy="4.4" r="1" fill="#b9a66a"/><circle cx="101.8" cy="6.0" r="1" fill="#b9a66a"/><circle cx="99.4" cy="5.8" r="1" fill="#b9a66a"/><circle cx="102.9" cy="4.1" r="1" fill="#b9a66a"/><ellipse cx="110.5" cy="14.4" rx="5.4" ry="1.9" fill="#6b6a40" transform="rotate(150 110.5 14.4) translate(-5.4,0)"/><ellipse cx="119.0" cy="14.6" rx="5.5" ry="2.0" fill="#6b6a40" transform="rotate(32 119.0 14.6) translate(5.5,0)"/><ellipse cx="127.5" cy="14.5" rx="6.3" ry="2.3" fill="#6b6a40" transform="rotate(164 127.5 14.5) translate(-6.3,0)"/><circle cx="124.9" cy="23.1" r="1" fill="#b9a66a"/><circle cx="125.3" cy="20.0" r="1" fill="#b9a66a"/><circle cx="126.8" cy="23.8" r="1" fill="#b9a66a"/><circle cx="125.0" cy="21.2" r="1" fill="#b9a66a"/><circle cx="127.8" cy="23.8" r="1" fill="#b9a66a"/><ellipse cx="136.0" cy="13.8" rx="7.1" ry="2.6" fill="#a39a62" transform="rotate(30 136.0 13.8) translate(7.1,0)"/><ellipse cx="144.5" cy="12.1" rx="7.5" ry="2.7" fill="#6b6a40" transform="rotate(154 144.5 12.1) translate(-7.5,0)"/><ellipse cx="153.0" cy="9.4" rx="5.0" ry="1.8" fill="#8f8650" transform="rotate(34 153.0 9.4) translate(5.0,0)"/><circle cx="150.9" cy="1.5" r="1" fill="#b9a66a"/><circle cx="150.1" cy="0.5" r="1" fill="#b9a66a"/><circle cx="151.1" cy="3.8" r="1" fill="#b9a66a"/><circle cx="150.9" cy="2.2" r="1" fill="#b9a66a"/><circle cx="153.7" cy="3.5" r="1" fill="#b9a66a"/><ellipse cx="161.5" cy="5.9" rx="7.1" ry="2.6" fill="#7d7445" transform="rotate(171 161.5 5.9) translate(-7.1,0)"/><ellipse cx="37.2" cy="20.5" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(0 37.2 20.5)"/><ellipse cx="35.6" cy="23.2" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(60 35.6 23.2)"/><ellipse cx="32.4" cy="23.2" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(120 32.4 23.2)"/><ellipse cx="30.8" cy="20.5" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(180 30.8 20.5)"/><ellipse cx="32.4" cy="17.7" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(240 32.4 17.7)"/><ellipse cx="35.6" cy="17.7" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(300 35.6 17.7)"/><circle cx="34.0" cy="20.5" r="1.6" fill="#a8695f"/><ellipse cx="88.2" cy="20.1" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(0 88.2 20.1)"/><ellipse cx="86.6" cy="22.9" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(60 86.6 22.9)"/><ellipse cx="83.4" cy="22.9" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(120 83.4 22.9)"/><ellipse cx="81.8" cy="20.1" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(180 81.8 20.1)"/><ellipse cx="83.4" cy="17.3" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(240 83.4 17.3)"/><ellipse cx="86.6" cy="17.3" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(300 86.6 17.3)"/><circle cx="85.0" cy="20.1" r="1.6" fill="#a8695f"/><ellipse cx="134.9" cy="20.2" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(0 134.9 20.2)"/><ellipse cx="133.3" cy="23.0" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(60 133.3 23.0)"/><ellipse cx="130.2" cy="23.0" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(120 130.2 23.0)"/><ellipse cx="128.6" cy="20.2" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(180 128.6 20.2)"/><ellipse cx="130.2" cy="17.5" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(240 130.2 17.5)"/><ellipse cx="133.3" cy="17.5" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(300 133.3 17.5)"/><circle cx="131.8" cy="20.2" r="1.6" fill="#a8695f"/></g></svg>
+  <h1>Petal <span>&amp;</span> Sip</h1>
+  <p>محل صغير يجمع بين <b>القهوة</b> و<b>الورد</b>: أرضية مقلّمة أبيض وأسود، حوائط من صفحات الكتب القديمة، أثاث أسود مطفي، وتعليقة من الأغصان المجففة.</p>
+  <div class="meta">ماكيت نافذة عرض · تصميم نوافذ عرض · جرافيك وفنون الإعلان</div>
+ </div>
+ <div class="stage" id="model">
+  <canvas id="c3d" aria-label="مجسّم ثلاثي الأبعاد لمحل Petal and Sip تقدر تلفّه بالسحب"></canvas>
+  <div id="load3d">جاري تحميل المجسّم…</div>
+  <div class="views3d" role="group" aria-label="زوايا الكاميرا">
+   <button id="v-front" aria-pressed="true">من الأمام</button><button id="v-left" aria-pressed="false">من اليمين</button><button id="v-top" aria-pressed="false">من فوق</button><button id="v-spin" aria-pressed="true">لفّ تلقائي</button>
+  </div>
+  <div class="hint"><b>اسحب لتلف المجسّم · كبّر بالعجلة أو بإصبعين</b></div>
+ </div>
+</header>
+<div class="stripes"></div>
+
+<section class="band" id="brand"><div class="wrap">
+ <div class="head"><h2>الهوية البصرية</h2><span class="en">Brand identity</span></div>
+ <div class="brandgrid">
+  <div class="logo"><svg class="ssprig" style="" viewBox="-10 -20 140 60"><g><path d="M0.0,0.0 L3.0,2.3 L6.0,4.6 L9.0,6.7 L12.0,8.7 L15.0,10.5 L18.0,12.1 L21.0,13.4 L24.0,14.5 L27.0,15.3 L30.0,15.8 L33.0,16.2 L36.0,16.3 L39.0,16.2 L42.0,16.0 L45.0,15.7 L48.0,15.3 L51.0,15.0 L54.0,14.6 L57.0,14.3 L60.0,14.1 L63.0,13.9 L66.0,13.9 L69.0,13.9 L72.0,14.0 L75.0,14.2 L78.0,14.4 L81.0,14.5 L84.0,14.6 L87.0,14.6 L90.0,14.5 L93.0,14.2 L96.0,13.8 L99.0,13.0 L102.0,12.1 L105.0,10.9 L108.0,9.4 L111.0,7.8 L114.0,5.9 L117.0,3.8 L120.0,1.6" stroke="#6f6a3e" stroke-width="1.1" fill="none"/><ellipse cx="6.0" cy="4.6" rx="4.8" ry="1.7" fill="#6b6a40" transform="rotate(163 6.0 4.6) translate(-4.8,0)"/><ellipse cx="12.0" cy="8.7" rx="4.7" ry="1.7" fill="#8f8650" transform="rotate(7 12.0 8.7) translate(4.7,0)"/><ellipse cx="18.0" cy="12.1" rx="4.8" ry="1.8" fill="#7d7445" transform="rotate(162 18.0 12.1) translate(-4.8,0)"/><circle cx="15.6" cy="19.5" r="1" fill="#b9a66a"/><circle cx="18.2" cy="21.8" r="1" fill="#b9a66a"/><circle cx="18.7" cy="16.5" r="1" fill="#b9a66a"/><circle cx="16.2" cy="18.3" r="1" fill="#b9a66a"/><circle cx="18.8" cy="21.8" r="1" fill="#b9a66a"/><ellipse cx="24.0" cy="14.5" rx="5.9" ry="2.2" fill="#7d7445" transform="rotate(23 24.0 14.5) translate(5.9,0)"/><ellipse cx="30.0" cy="15.8" rx="7.5" ry="2.7" fill="#6b6a40" transform="rotate(150 30.0 15.8) translate(-7.5,0)"/><ellipse cx="36.0" cy="16.3" rx="5.4" ry="2.0" fill="#8f8650" transform="rotate(19 36.0 16.3) translate(5.4,0)"/><circle cx="33.6" cy="10.2" r="1" fill="#b9a66a"/><circle cx="34.6" cy="7.3" r="1" fill="#b9a66a"/><circle cx="34.0" cy="12.1" r="1" fill="#b9a66a"/><circle cx="38.7" cy="9.1" r="1" fill="#b9a66a"/><circle cx="33.9" cy="9.0" r="1" fill="#b9a66a"/><ellipse cx="42.0" cy="16.0" rx="6.1" ry="2.2" fill="#7d7445" transform="rotate(174 42.0 16.0) translate(-6.1,0)"/><ellipse cx="48.0" cy="15.3" rx="5.3" ry="1.9" fill="#a39a62" transform="rotate(26 48.0 15.3) translate(5.3,0)"/><ellipse cx="54.0" cy="14.6" rx="5.6" ry="2.0" fill="#8f8650" transform="rotate(148 54.0 14.6) translate(-5.6,0)"/><circle cx="54.2" cy="23.3" r="1" fill="#b9a66a"/><circle cx="53.0" cy="20.0" r="1" fill="#b9a66a"/><circle cx="55.9" cy="24.5" r="1" fill="#b9a66a"/><circle cx="56.1" cy="23.5" r="1" fill="#b9a66a"/><circle cx="55.9" cy="23.1" r="1" fill="#b9a66a"/><ellipse cx="60.0" cy="14.1" rx="6.1" ry="2.2" fill="#a39a62" transform="rotate(12 60.0 14.1) translate(6.1,0)"/><ellipse cx="66.0" cy="13.9" rx="7.5" ry="2.7" fill="#a39a62" transform="rotate(153 66.0 13.9) translate(-7.5,0)"/><ellipse cx="72.0" cy="14.0" rx="5.1" ry="1.8" fill="#a39a62" transform="rotate(19 72.0 14.0) translate(5.1,0)"/><circle cx="71.7" cy="4.4" r="1" fill="#b9a66a"/><circle cx="74.9" cy="4.3" r="1" fill="#b9a66a"/><circle cx="71.2" cy="8.7" r="1" fill="#b9a66a"/><circle cx="70.4" cy="8.8" r="1" fill="#b9a66a"/><circle cx="70.2" cy="6.3" r="1" fill="#b9a66a"/><ellipse cx="78.0" cy="14.4" rx="7.0" ry="2.6" fill="#6b6a40" transform="rotate(148 78.0 14.4) translate(-7.0,0)"/><ellipse cx="84.0" cy="14.6" rx="5.5" ry="2.0" fill="#7d7445" transform="rotate(32 84.0 14.6) translate(5.5,0)"/><ellipse cx="90.0" cy="14.5" rx="4.9" ry="1.8" fill="#6b6a40" transform="rotate(150 90.0 14.5) translate(-4.9,0)"/><circle cx="91.7" cy="23.0" r="1" fill="#b9a66a"/><circle cx="89.9" cy="19.6" r="1" fill="#b9a66a"/><circle cx="91.7" cy="20.5" r="1" fill="#b9a66a"/><circle cx="91.8" cy="24.4" r="1" fill="#b9a66a"/><circle cx="89.4" cy="20.9" r="1" fill="#b9a66a"/><ellipse cx="96.0" cy="13.8" rx="6.7" ry="2.4" fill="#8f8650" transform="rotate(33 96.0 13.8) translate(6.7,0)"/><ellipse cx="102.0" cy="12.1" rx="4.6" ry="1.7" fill="#6b6a40" transform="rotate(145 102.0 12.1) translate(-4.6,0)"/><ellipse cx="108.0" cy="9.4" rx="4.9" ry="1.8" fill="#6b6a40" transform="rotate(29 108.0 9.4) translate(4.9,0)"/><circle cx="108.9" cy="3.3" r="1" fill="#b9a66a"/><circle cx="108.3" cy="4.7" r="1" fill="#b9a66a"/><circle cx="105.1" cy="-0.4" r="1" fill="#b9a66a"/><circle cx="108.9" cy="2.3" r="1" fill="#b9a66a"/><circle cx="110.6" cy="2.8" r="1" fill="#b9a66a"/><ellipse cx="114.0" cy="5.9" rx="7.0" ry="2.5" fill="#8f8650" transform="rotate(149 114.0 5.9) translate(-7.0,0)"/><ellipse cx="27.2" cy="8.5" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(0 27.2 8.5)"/><ellipse cx="25.6" cy="11.2" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(60 25.6 11.2)"/><ellipse cx="22.4" cy="11.2" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(120 22.4 11.2)"/><ellipse cx="20.8" cy="8.5" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(180 20.8 8.5)"/><ellipse cx="22.4" cy="5.7" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(240 22.4 5.7)"/><ellipse cx="25.6" cy="5.7" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(300 25.6 5.7)"/><circle cx="24.0" cy="8.5" r="1.6" fill="#a8695f"/><ellipse cx="63.2" cy="20.1" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(0 63.2 20.1)"/><ellipse cx="61.6" cy="22.9" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(60 61.6 22.9)"/><ellipse cx="58.4" cy="22.9" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(120 58.4 22.9)"/><ellipse cx="56.8" cy="20.1" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(180 56.8 20.1)"/><ellipse cx="58.4" cy="17.3" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(240 58.4 17.3)"/><ellipse cx="61.6" cy="17.3" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(300 61.6 17.3)"/><circle cx="60.0" cy="20.1" r="1.6" fill="#a8695f"/><ellipse cx="96.2" cy="8.2" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(0 96.2 8.2)"/><ellipse cx="94.6" cy="11.0" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(60 94.6 11.0)"/><ellipse cx="91.4" cy="11.0" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(120 91.4 11.0)"/><ellipse cx="89.8" cy="8.2" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(180 89.8 8.2)"/><ellipse cx="91.4" cy="5.5" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(240 91.4 5.5)"/><ellipse cx="94.6" cy="5.5" rx="2.8" ry="1.7" fill="#dca3ac" transform="rotate(300 94.6 5.5)"/><circle cx="93.0" cy="8.2" r="1.6" fill="#a8695f"/></g></svg><div class="script">Petal <span>&amp;</span> Sip</div><small>COFFEE · FLOWERS</small><div class="ar">قهوة و ورد</div></div>
+  <div class="idea">
+   <p><b>الفكرة:</b> فنجان قهوة وباقة ورد في مكان واحد. الاسم بيجمع الاتنين: <i>Petal</i> يعني بتلة الورد، و<i>Sip</i> يعني رشفة القهوة. الطابع كلاسيكي هادي زي مكتبة قديمة، والمقلّم الأبيض والأسود بيديله لمسة عصرية.</p>
+   <div class="pal" id="pal"></div>
+   <div class="type">
+    <div><b class="script" style="font-size:38px">Petal</b><span>Great Vibes · اللوجو</span></div>
+    <div><b style="font-family:'Amiri',serif">قهوة</b><span>Amiri · العناوين</span></div>
+    <div><b style="font-family:'Cairo';font-size:26px">ورد</b><span>Cairo · النصوص</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="mocks">
+  <figure class="mock"><svg viewBox="0 0 200 300"><ellipse cx="100" cy="288" rx="58" ry="7" fill="#0002"/><path d="M44 52 L156 52 L142 284 L58 284 Z" fill="#f6f2ea" stroke="#141414" stroke-width="1.5"/><clipPath id="cc"><path d="M44 52 L156 52 L142 284 L58 284 Z"/></clipPath><g clip-path="url(#cc)"><rect x="40.0" y="250" width="4.4" height="40" fill="#141414"/><rect x="48.9" y="250" width="4.4" height="40" fill="#141414"/><rect x="57.7" y="250" width="4.4" height="40" fill="#141414"/><rect x="66.6" y="250" width="4.4" height="40" fill="#141414"/><rect x="75.4" y="250" width="4.4" height="40" fill="#141414"/><rect x="84.3" y="250" width="4.4" height="40" fill="#141414"/><rect x="93.1" y="250" width="4.4" height="40" fill="#141414"/><rect x="102.0" y="250" width="4.4" height="40" fill="#141414"/><rect x="110.9" y="250" width="4.4" height="40" fill="#141414"/><rect x="119.7" y="250" width="4.4" height="40" fill="#141414"/><rect x="128.6" y="250" width="4.4" height="40" fill="#141414"/><rect x="137.4" y="250" width="4.4" height="40" fill="#141414"/><rect x="146.3" y="250" width="4.4" height="40" fill="#141414"/><rect x="155.1" y="250" width="4.4" height="40" fill="#141414"/></g><circle cx="100" cy="150" r="30" fill="#f6f2ea"/><circle cx="100" cy="150" r="27" fill="none" stroke="#141414" stroke-width=".8"/><text x="100" y="156.0" text-anchor="middle" font-family="Great Vibes" font-size="21.0" fill="#141414">P&amp;S</text><rect x="36" y="40" width="128" height="15" rx="4" fill="#141414"/><rect x="44" y="28" width="112" height="14" rx="6" fill="#141414"/></svg><figcaption>كوب القهوة</figcaption></figure>
+  <figure class="mock"><svg viewBox="0 0 200 300"><ellipse cx="100" cy="290" rx="34" ry="5" fill="#0002"/><circle cx="72" cy="72" r="18" fill="#f6f2ea" stroke="#141414" stroke-width=".6"/><circle cx="100" cy="58" r="20" fill="#e9dcc3" stroke="#141414" stroke-width=".6"/><circle cx="128" cy="74" r="18" fill="#f6f2ea" stroke="#141414" stroke-width=".6"/><circle cx="88" cy="90" r="15" fill="#e9dcc3" stroke="#141414" stroke-width=".6"/><circle cx="116" cy="92" r="16" fill="#f6f2ea" stroke="#141414" stroke-width=".6"/><path d="M58 88 q-12 -34 -2 -58 M142 88 q12 -30 2 -56" stroke="#7d7445" stroke-width="3" fill="none"/><path d="M36 100 L164 100 L104 286 L96 286 Z" fill="#141414"/><circle cx="100" cy="170" r="24" fill="#f6f2ea"/><circle cx="100" cy="170" r="21" fill="none" stroke="#141414" stroke-width=".8"/><text x="100" y="174.8" text-anchor="middle" font-family="Great Vibes" font-size="16.8" fill="#141414">P&amp;S</text></svg><figcaption>تغليف الباقات</figcaption></figure>
+  <figure class="mock"><svg viewBox="0 0 200 300"><ellipse cx="100" cy="290" rx="66" ry="6" fill="#0002"/><path d="M72 74 q0 -40 28 -40 q28 0 28 40" stroke="#141414" stroke-width="5" fill="none"/><rect x="38" y="70" width="124" height="216" fill="#f6f2ea" stroke="#141414" stroke-width="1.5"/><clipPath id="cb"><rect x="38" y="70" width="124" height="216"/></clipPath><g clip-path="url(#cb)"><rect x="38.0" y="70" width="5.2" height="52" fill="#141414"/><rect x="48.3" y="70" width="5.2" height="52" fill="#141414"/><rect x="58.7" y="70" width="5.2" height="52" fill="#141414"/><rect x="69.0" y="70" width="5.2" height="52" fill="#141414"/><rect x="79.3" y="70" width="5.2" height="52" fill="#141414"/><rect x="89.7" y="70" width="5.2" height="52" fill="#141414"/><rect x="100.0" y="70" width="5.2" height="52" fill="#141414"/><rect x="110.3" y="70" width="5.2" height="52" fill="#141414"/><rect x="120.7" y="70" width="5.2" height="52" fill="#141414"/><rect x="131.0" y="70" width="5.2" height="52" fill="#141414"/><rect x="141.3" y="70" width="5.2" height="52" fill="#141414"/><rect x="151.7" y="70" width="5.2" height="52" fill="#141414"/></g><text x="100" y="196" text-anchor="middle" font-family="Great Vibes" font-size="30" fill="#141414">Petal &amp; Sip</text><text x="100" y="222" text-anchor="middle" font-family="Playfair Display" font-size="7" letter-spacing="3" fill="#141414">COFFEE · FLOWERS</text></svg><figcaption>شنطة المحل</figcaption></figure>
+  <figure class="mock"><svg viewBox="0 0 200 300"><path d="M24 60 H176" stroke="#141414" stroke-width="6"/><path d="M62 60 V96 M138 60 V96" stroke="#141414" stroke-width="2"/><ellipse cx="100" cy="168" rx="80" ry="70" fill="#141414"/><ellipse cx="100" cy="168" rx="70" ry="60" fill="none" stroke="#f6f2ea" stroke-width="1"/><text x="100" y="176" text-anchor="middle" font-family="Great Vibes" font-size="32" fill="#f6f2ea">Petal &amp; Sip</text></svg><figcaption>اللافتة</figcaption></figure>
+ </div>
+ <div class="menu">
+  <div><h3>القهوة <span class="en">Coffee</span></h3><ul id="m1"></ul></div>
+  <div><h3>الورد <span class="en">Flowers</span></h3><ul id="m2"></ul></div>
+  <p class="note">قائمة وأسعار للعرض فقط ضمن تصميم الهوية.</p>
+ </div>
+</div></section>
+
+<div class="stripes"></div>
+<section class="band" id="idea"><div class="wrap">
+ <div class="head"><h2>من الفكرة للتنفيذ</h2><span class="en">From sketch to maquette</span></div>
+ <div class="cmp" id="cmp"><img src="img/color.jpg" alt="التصور الملوّن للمحل"><img class="top" src="img/i25.jpg" alt="الماكيت بعد التنفيذ"><div class="line"></div><span class="tag tl">التصور</span><span class="tag tr">الماكيت</span></div>
+ <div class="cmpctl"><label for="cx">حرّك للمقارنة</label><input id="cx" type="range" min="0" max="100" value="50"></div>
+ <div class="three">
+  <figure><img src="img/sketch.jpg" alt="الاسكتش بالرصاص" loading="lazy"><figcaption>١. الاسكتش بالرصاص</figcaption></figure>
+  <figure><img src="img/color.jpg" alt="التصور الملوّن" loading="lazy"><figcaption>٢. التصور الملوّن</figcaption></figure>
+  <figure><img src="img/i26.jpg" alt="الماكيت النهائي" loading="lazy"><figcaption>٣. الماكيت النهائي</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band dark" id="process"><div class="wrap">
+ <div class="head"><h2>مراحل التنفيذ</h2><span class="en">Making process</span></div>
+ <div class="track" id="track"></div>
+ <div class="tbtn"><button id="tprev" aria-label="السابق">→</button><button id="tnext" aria-label="التالي">←</button></div>
+ <div class="mats" id="mats"></div>
+</div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+ <div class="head"><h2>الشكل النهائي</h2><span class="en">The final look</span></div>
+ <div class="gal" id="gal">
+  <figure><img src="img/i25.jpg" alt="الماكيت من الأمام" loading="lazy"></figure>
+  <figure><img src="img/i23.jpg" alt="الماكيت من الجنب" loading="lazy"></figure>
+  <figure><img src="img/i22.jpg" alt="الواجهة والتعليقة" loading="lazy"></figure>
+ </div>
+</div></section>
+
+<div class="stripes"></div>
+<footer class="band">
+ <div class="script">Petal &amp; Sip</div>
+ <dl>
+  <div><dt>إعداد الطالبة</dt><dd>جنى محمد عبدالمنعم</dd></div>
+  <div><dt>المادة</dt><dd>تصميم نوافذ عرض</dd></div>
+  <div><dt>الفرقة والقسم</dt><dd>الرابعة · جرافيك وفنون الإعلان</dd></div>
+  <div><dt>تحت إشراف</dt><dd>د/ رنا فوزي<br>م/ مريم مصطفى<br>م/ منى عبدالمنعم</dd></div>
+ </dl>
+</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="site.js"></script>
+</body></html>
